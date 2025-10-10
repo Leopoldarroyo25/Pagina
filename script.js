@@ -13,5 +13,5 @@ const titulo = document.querySelector('h1');
 miBoton.addEventListener('click', () => {
     // 4. Cuando se hace clic, se ejecuta esta función
     titulo.textContent = '¡Has hecho clic!';
-    alert('¡Gracias por hacer clic en el botón!');
+    alert('¡Ahora estas conmigo para siempre princesa!');
 });
