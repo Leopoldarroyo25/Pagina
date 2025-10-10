@@ -5,6 +5,12 @@ body {
     color: #333; /* Color de texto oscuro */
     text-align: center; /* Centra todo el texto */
     margin: 40px;
+
+    background-image: url('imagen.jpg'); /* 1. Le decimos cuál es la imagen */
+    background-size: cover;                  /* 2. Hacemos que la imagen cubra toda la pantalla */
+    background-repeat: no-repeat;            /* 3. Evitamos que la imagen se repita si es pequeña */
+    background-position: center center;      /* 4. Centramos la imagen */
+    background-attachment: fixed;            /* 5. (Opcional) Fija la imagen para que no se mueva al hacer scroll */
 }
 
 /* Estilos para el título principal */
