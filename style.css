@@ -1,46 +1,104 @@
-/* El selector 'body' aplica estilos a toda la página */
+/* Importamos una fuente bonita de Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;700&display=swap');
+
 body {
-    font-family: Arial, sans-serif; /* Tipo de letra */
-    background-color: #f0f2f5; /* Un color de fondo gris claro */
-    color: #333; /* Color de texto oscuro */
-    text-align: center; /* Centra todo el texto */
-    margin: 40px;
-
-    background-image: url('imagen.jpg'); /* 1. Le decimos cuál es la imagen */
-    background-size: cover;                  /* 2. Hacemos que la imagen cubra toda la pantalla */
-    background-repeat: no-repeat;            /* 3. Evitamos que la imagen se repita si es pequeña */
-    background-position: center center;      /* 4. Centramos la imagen */
-    background-attachment: fixed;            /* 5. (Opcional) Fija la imagen para que no se mueva al hacer scroll */
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    color: #333;
+    text-align: center;
+    background-color: #e29393; /* Un color de fondo rosa muy pálido */
 }
 
-/* Estilos para el título principal */
-h1 {
-    color: #0056b3; /* Un color azul */
+section {
+    min-height: 100vh; /* Cada sección ocupa al menos toda la pantalla */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
 }
 
-/* Estilos para el botón */
+h1, h2 {
+    font-family: 'Dancing Script', cursive; /* La fuente especial para títulos */
+    font-size: 4rem;
+    color: #d13063; /* Un color rosa oscuro */
+}
+
+h2 {
+    font-size: 3rem;
+}
+
+/* --- Galería de Fotos --- */
+#galeria {
+    background-color: #ffffff; /* Un fondo ligeramente más oscuro */
+}
+
+.galeria-fotos {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap; /* Para que se ajuste en móviles */
+    justify-content: center;
+}
+
+.foto-item img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover; /* Evita que las fotos se deformen */
+    border-radius: 15px;
+    border: 5px solid white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.foto-item p {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    color: #333;
+    margin-top: 10px;
+}
+
+/* --- Botones de la Pregunta --- */
+.botones {
+    margin-top: 30px;
+}
+
 button {
-    background-color: #007bff; /* Color de fondo azul */
-    color: white; /* Color de texto blanco */
+    padding: 15px 30px;
     border: none;
-    padding: 10px 20px; /* Relleno interior (vertical y horizontal) */
-    border-radius: 5px; /* Bordes redondeados */
-    cursor: pointer; /* Cambia el cursor a una manita al pasar por encima */
-    font-size: 16px;
+    border-radius: 25px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Estilo para cuando pasas el mouse por encima del botón */
 button:hover {
-    background-color: #0056b3; /* Un azul más oscuro */
+    transform: scale(1.1);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
 }
-/* Estilos para pantallas pequeñas (ej. celulares) */
-@media (max-width: 600px) {
-  body {
-    background-color: #333; /* Cambia el fondo a oscuro */
-    color: white; /* Cambia el texto a blanco */
-  }
 
-  h1 {
-    font-size: 24px; /* Hace el título más pequeño */
-  }
+#si-btn {
+    background-color: #28a745; /* Verde */
+    color: white;
+    margin-right: 20px;
+}
+
+#no-btn {
+    background-color: #dc3545; /* Rojo */
+    color: white;
+    position: relative; /* Necesario para que el JS lo mueva */
+}
+
+/* --- Sección de Celebración --- */
+#celebracion {
+    display: none; /* Oculta por defecto */
+    background-color: #28a745;
+}
+
+#celebracion h1, #celebracion p {
+    color: white;
+}
+/* --- Estilos para la portada --- */
+#portada {
+    background-color: rgb(202, 115, 188); /* <-- ¡Cambia 'lightblue' por el color que quieras! */
 }

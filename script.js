@@ -1,17 +1,27 @@
-// Este mensaje aparecerá en la consola del navegador (Presiona F12 para verla)
-console.log("¡La página se ha cargado correctamente!");
+// Espera a que todo el contenido de la página se cargue
+document.addEventListener('DOMContentLoaded', () => {
 
-// --- Hacemos que el botón funcione ---
+    // Obtenemos los elementos que vamos a necesitar
+    const siBtn = document.getElementById('si-btn');
+    const noBtn = document.getElementById('no-btn');
+    const preguntaSection = document.getElementById('pregunta');
+    const celebracionSection = document.getElementById('celebracion');
 
-// 1. Obtenemos una referencia al botón que tiene el id "miBoton" en el HTML
-const miBoton = document.getElementById('miBoton');
+    // ¿Qué pasa cuando dicen que SÍ?
+    siBtn.addEventListener('click', () => {
+        // Ocultamos la sección de la pregunta
+        preguntaSection.style.display = 'none';
+        // Mostramos la sección de celebración
+        celebracionSection.style.display = 'flex';
+    });
 
-// 2. Obtenemos una referencia al título h1
-const titulo = document.querySelector('h1');
-
-// 3. Añadimos un "escuchador de eventos" que se activa cuando el usuario hace clic
-miBoton.addEventListener('click', () => {
-    // 4. Cuando se hace clic, se ejecuta esta función
-    titulo.textContent = '¡Has hecho clic!';
-    alert('¡Ahora estas conmigo para siempre princesa!');
+    // ¿Qué pasa cuando intentan decir que NO?
+    noBtn.addEventListener('mouseover', () => {
+        // Hacemos que el botón se mueva a una posición aleatoria
+        const x = Math.floor(Math.random() * (window.innerWidth - 100));
+        const y = Math.floor(Math.random() * (window.innerHeight - 100));
+        
+        noBtn.style.left = `${x}px`;
+        noBtn.style.top = `${y}px`;
+    });
 });
