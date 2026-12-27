@@ -1,4 +1,3 @@
-/* Importamos una fuente bonita de Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;700&display=swap');
 
 body {
@@ -6,11 +5,163 @@ body {
     font-family: 'Montserrat', sans-serif;
     color: #333;
     text-align: center;
-    background-color: #e29393; /* Un color de fondo rosa muy pálido */
+    background-color: #fdf6f6;
+    overflow-x: hidden;
 }
 
+.oculto {
+    display: none !important;
+}
+
+/* --- ESTILOS DEL SOBRE INTERACTIVO --- */
+#pantalla-sobre {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, #fce8e8 0%, #f7c6c7 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.8s ease;
+}
+
+.sobre {
+    position: relative;
+    width: 320px;
+    height: 220px;
+    background-color: #d13063;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* Solapa superior triangular */
+.solapa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 160px solid transparent;
+    border-right: 160px solid transparent;
+    border-top: 120px solid #b52452;
+    transform-origin: top;
+    transition: transform 0.6s ease;
+    z-index: 4;
+}
+
+/* Frente del sobre (pliegues laterales e inferior) */
+.frente-sobre {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 160px solid #e6497a;
+    border-right: 160px solid #e6497a;
+    border-bottom: 110px solid #d13063;
+    border-top: 110px solid transparent;
+    border-radius: 0 0 10px 10px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* Sello de corazón en el centro */
+.sello-corazon {
+    position: absolute;
+    top: 90px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 55px;
+    height: 55px;
+    background-color: #fff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    cursor: pointer;
+    z-index: 5;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    animation: latido 1.5s infinite;
+    transition: opacity 0.3s ease;
+}
+
+@keyframes latido {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.15); }
+}
+
+/* La hoja de la carta dentro del sobre */
+.carta-interior {
+    position: absolute;
+    bottom: 10px;
+    left: 15px;
+    width: 290px;
+    height: 190px;
+    background-color: #fffdf9;
+    border-radius: 8px;
+    padding: 20px;
+    box-sizing: border-box;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 2;
+    transition: transform 0.8s ease, height 0.8s ease, z-index 0.1s 0.4s;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.carta-interior h2 {
+    font-size: 1.8rem;
+    margin: 0 0 10px 0;
+}
+
+.carta-interior p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: #555;
+    margin: 0 0 15px 0;
+}
+
+#abrir-historia-btn {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    background-color: #d13063;
+    color: white;
+}
+
+.instruccion-sobre {
+    margin-top: 35px;
+    font-weight: bold;
+    color: #b52452;
+    letter-spacing: 0.5px;
+}
+
+/* --- ANIMACIÓN AL ABRIR EL SOBRE --- */
+.sobre.abierto .solapa {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.sobre.abierto .sello-corazon {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sobre.abierto .carta-interior {
+    transform: translateY(-90px);
+    height: 260px;
+    z-index: 6;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* --- ESTILOS GENERALES DE SECCIONES --- */
 section {
-    min-height: 100vh; /* Cada sección ocupa al menos toda la pantalla */
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -20,44 +171,113 @@ section {
 }
 
 h1, h2 {
-    font-family: 'Dancing Script', cursive; /* La fuente especial para títulos */
+    font-family: 'Dancing Script', cursive;
     font-size: 4rem;
-    color: #d13063; /* Un color rosa oscuro */
+    color: #d13063;
 }
 
 h2 {
     font-size: 3rem;
 }
 
-/* --- Galería de Fotos --- */
+/* --- SECCIÓN 1: PORTADA --- */
+#portada {
+    background-color: rgb(202, 115, 188);
+    color: white;
+}
+
+#portada h1 {
+    color: white;
+}
+
+/* --- SECCIÓN 2: GALERÍA DE FOTOS --- */
 #galeria {
-    background-color: #ffffff; /* Un fondo ligeramente más oscuro */
+    background-color: #fff5f7;
+    padding: 60px 20px;
+}
+
+#galeria h2 {
+    margin-bottom: 10px;
+}
+
+.intro-galeria {
+    max-width: 650px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #555;
+    margin: 0 auto 45px auto;
 }
 
 .galeria-fotos {
     display: flex;
-    gap: 20px;
-    flex-wrap: wrap; /* Para que se ajuste en móviles */
-    justify-content: center;
+    flex-direction: column; /* Una foto debajo de la otra */
+    align-items: center;
+    gap: 50px; /* Espacio vertical entre cada foto */
+    max-width: 500px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.foto-item {
+    background-color: #ffffff;
+    padding: 15px 15px 25px 15px;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    max-width: 340px;
+    width: 100%;
+    box-sizing: border-box;
+
+    /* Animación al hacer scroll */
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease, box-shadow 0.3s ease;
+}
+/* Cuando la foto ya entró en la pantalla */
+.foto-item.visible {
+    opacity: 1;
+    transform: translateY(0) rotate(-1.5deg);
+}
+
+.foto-item:nth-child(even).visible {
+    transform: translateY(0) rotate(1.5deg);
+}
+.foto-item:nth-child(odd) {
+    transform: rotate(-2deg);
+}
+
+.foto-item:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.foto-item:hover {
+    transform: rotate(0deg) scale(1.05);
+    box-shadow: 0 15px 35px rgba(209, 48, 99, 0.25);
+    z-index: 2;
+}
+
+/* Efecto al pasar el mouse o tocarla */
+.foto-item.visible:hover {
+    transform: translateY(-5px) rotate(0deg) scale(1.04);
+    box-shadow: 0 15px 35px rgba(209, 48, 99, 0.25);
+    z-index: 2;
 }
 
 .foto-item img {
-    width: 250px;
-    height: 250px;
-    object-fit: cover; /* Evita que las fotos se deformen */
-    border-radius: 15px;
-    border: 5px solid white;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
 }
 
 .foto-item p {
     font-family: 'Dancing Script', cursive;
-    font-size: 1.5rem;
+    font-size: 1.7rem;
     color: #333;
-    margin-top: 10px;
+    margin: 18px 0 0 0;
 }
 
-/* --- Botones de la Pregunta --- */
+/* --- SECCIÓN 3: BOTONES DE LA PREGUNTA --- */
 .botones {
     margin-top: 30px;
 }
@@ -78,27 +298,23 @@ button:hover {
 }
 
 #si-btn {
-    background-color: #28a745; /* Verde */
+    background-color: #28a745;
     color: white;
     margin-right: 20px;
 }
 
 #no-btn {
-    background-color: #dc3545; /* Rojo */
+    background-color: #dc3545;
     color: white;
-    position: relative; /* Necesario para que el JS lo mueva */
+    position: relative;
 }
 
-/* --- Sección de Celebración --- */
+/* --- SECCIÓN 4: CELEBRACIÓN --- */
 #celebracion {
-    display: none; /* Oculta por defecto */
+    display: none;
     background-color: #28a745;
 }
 
 #celebracion h1, #celebracion p {
     color: white;
-}
-/* --- Estilos para la portada --- */
-#portada {
-    background-color: rgb(202, 115, 188); /* <-- ¡Cambia 'lightblue' por el color que quieras! */
 }

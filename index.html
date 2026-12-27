@@ -3,48 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nuestra Propuesta</title> <link rel="stylesheet" href="style.css">
-    </head>
+    <title>Para ti ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
 <body>
 
-    <section id="portada">
-        <h1>Nuestra Aventura</h1>
-        <p>Un pequeño viaje por nuestros mejores momentos...</p>
-        <p class="scroll-invitacion">👇 Desliza hacia abajo 👇</p>
-    </section>
-
-    <section id="galeria">
-        <h2>Recuerdos Inolvidables</h2>
-        <div class="galeria-fotos">
-            <div class="foto-item">
-                <img src="img/foto1.jpg" alt="Descripción de nuestro primer viaje">
-                <p>Primera vez que nos conocimos</p>
+    <!-- PANTALLA INICIAL: EL SOBRE INTERACTIVO -->
+    <div id="pantalla-sobre">
+        <div class="sobre" id="sobre">
+            <div class="solapa"></div>
+            <div class="carta-interior">
+                <h2>Para alguien muy especial...</h2>
+                <p>Mi princesa hemrosa este pequeño espacio digital es para decirte algo muy importante.</p>
+                <button id="abrir-historia-btn">Abrir sobre ❤️</button>
             </div>
-            <div class="foto-item">
-                <img src="img/foto2.jpg" alt="Descripción de ese concierto increíble">
-                <p>Ese concierto increíble</p>
-            </div>
-            <div class="foto-item">
-                <img src="img/foto3.jpg" alt="Descripción de un día normal y perfecto">
-                <p>Un día perfecto</p>
-            </div>
+            <div class="frente-sobre"></div>
+            <div class="sello-corazon" id="sello-corazon">❤️</div>
         </div>
-    </section>
+        <p class="instruccion-sobre" id="instruccion-sobre">Toca el corazón para abrir</p>
+    </div>
 
-    <section id="pregunta">
-        <h2>Y después de toda esta aventura, solo me queda una pregunta...</h2>
-        <h1>¿Quieres ser mi novia/o?</h1>
-        <div class="botones">
-            <button id="si-btn">¡SÍ!</button>
-            <button id="no-btn">No</button>
-        </div>
-    </section>
+    <!-- CONTENIDO PRINCIPAL (Oculto hasta abrir la carta) -->
+    <div id="contenido-principal" class="oculto">
+        <!-- Sección 1: Bienvenida -->
+        <section id="portada">
+            <h1>Mi princesa hermosa</h1>
+            <p>No sabes lo mucho que me encantas y lo mucho que estoy enamorado de ti... </p>
+            <p class="scroll-invitacion">👇 Desliza hacia abajo 👇</p>
+        </section>
 
-    <section id="celebracion">
-        <h1>¡DIJO QUE SÍ! 🎉</h1>
-        <p>Te amo. Empieza nuestro para siempre.</p>
-        <img src="img/celebracion.gif" alt="Fuegos artificiales o corazón animado">
-    </section>
+<!-- Sección 2: Galería de Recuerdos -->
+        <section id="galeria">
+            <h2>Recuerdos Inolvidables</h2>
+            
+            <!-- Nuevo espacio para tu texto pequeño antes de las fotos -->
+            <p class="intro-galeria">
+                Cada momento a tu lado se ha convertido en mi favorito. Aquí hay un pequeño pedacito de todo lo que hemos vivido juntos y que guardo con mucho cariño...
+            </p>
+
+            <div class="galeria-fotos">
+                <div class="foto-item">
+                    <img src="img/foto1.jpg" alt="Descripción de nuestro primer viaje">
+                    <p>La primera vez que te conoci hace mas de 10 años</p>
+                </div>
+                <div class="foto-item">
+                    <img src="img/foto2.jpg" alt="Descripción de ese concierto increíble">
+                    <p>Un concierto junto a ti </p>
+                </div>
+                <div class="foto-item">
+                    <img src="img/foto3.jpg" alt="Descripción de un día normal y perfecto">
+                    <p>Eres lo más hermoso que tengo</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 3: La Pregunta -->
+        <section id="pregunta">
+            <h2>Y después de todo esto, solo me queda una pregunta...</h2>
+            <h1>¿Quieres ser mi novia?</h1>
+            <div class="botones">
+                <button id="si-btn">¡SÍ!</button>
+                <button id="no-btn">No</button>
+            </div>
+        </section>
+
+        <!-- Sección 4: La Celebración -->
+        <section id="celebracion">
+            <h1>¡DIJO QUE SÍ! 🎉</h1>
+            <p></p>
+            <img src="img/celebracion.gif" alt="Celebración">
+        </section>
+    </div>
 
     <script src="script.js"></script>
 </body>
+</html>
