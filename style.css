@@ -312,9 +312,15 @@ button:hover {
 /* --- SECCIÓN 4: CELEBRACIÓN --- */
 #celebracion {
     display: none;
-    background-color: #28a745;
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+        url('img/Foto6.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 #celebracion h1, #celebracion p {
     color: white;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
 }
